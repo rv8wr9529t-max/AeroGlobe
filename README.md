@@ -160,6 +160,13 @@ This repository is the **fixed** v0.9.3. The original release shipped with a
   runway geometry vs. published length/heading, phantom runways, …) — most fixed
   and verified by Node simulation (`node --check` on both script blocks, HTTP
   200 on all assets, take-off / AP / APPR simulations).
+- **Round 4** — landing / braking: the landed screen no longer swallows the
+  brake key (it auto-pauses the rollout), the takeoff pitch floor no longer
+  holds the aircraft up on approach, hard-landing limits were retuned
+  (3.5 / 3.8 / 4.5 m/s), touchdown bounce is suppressed for 4 s, and A320 /
+  F-16 get automatic speedbrakes plus reverse thrust on landing. Verified by
+  Node simulation (C172 58 kt touches down at 1.01 m/s, A320 140 kt at
+  1.21 m/s, F-16 165 kt at 1.20 m/s).
 
 Details: [FIX-REPORT.md](FIX-REPORT.md). Original known issues:
 [BUG-REPORT.md](BUG-REPORT.md). **Not yet verified in a real browser flight** —
@@ -325,6 +332,11 @@ python3 -m http.server 8080
   航路高度/ETA 写死、南极 NZSP 垫区失效、画质 auto 误降档、跑道几何与标称
   脱节、幻影跑道……），大部分已修复，并用 Node 仿真验证（两个 `<script>` 块
   `node --check` 通过、全部资源 HTTP 200、起飞/AP/APPR 仿真）。
+- **第四轮**——着陆/刹车：落地结算屏不再吃掉刹车键（自动暂停滑跑）、起飞
+  迎角下限不再在进近时把飞机顶住、重着陆阈值调到 3.5 / 3.8 / 4.5 m/s、
+  接地后 4 秒抑制弹跳复飞、A320 / F-16 接地自动放减速板加反推。Node 仿真
+  验证（C172 58kt 接地 1.01 m/s、A320 140kt 接地 1.21 m/s、F-16 165kt 接地
+  1.20 m/s）。
 
 详见 [FIX-REPORT.md](FIX-REPORT.md)，原版已知问题见
 [BUG-REPORT.md](BUG-REPORT.md)。**尚未在真实浏览器里实飞验证**——修复是用代码

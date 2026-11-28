@@ -275,10 +275,13 @@ dt {
   align-items: flex-end;
   gap: 6px;
   width: 248px;
+  max-width: calc(100vw - 2 * var(--pad) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  min-width: 0;
 }
 
 .hud-nav {
   width: 100%;
+  min-width: 0;
   padding: 8px 10px;
   display: grid;
   gap: 3px;
@@ -291,6 +294,7 @@ dt {
   gap: 10px;
   font-size: 11px;
   min-height: 16px;
+  min-width: 0;
 }
 
 .hud-k {
@@ -308,6 +312,7 @@ dt {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .hud-row b.is-cyan {
@@ -316,6 +321,7 @@ dt {
 
 .hud-sys {
   width: 100%;
+  min-width: 0;
   padding: 6px;
   display: grid;
   grid-template-columns: 1fr 1fr;
