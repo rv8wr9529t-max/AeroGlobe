@@ -167,6 +167,11 @@ This repository is the **fixed** v0.9.3. The original release shipped with a
   F-16 get automatic speedbrakes plus reverse thrust on landing. Verified by
   Node simulation (C172 58 kt touches down at 1.01 m/s, A320 140 kt at
   1.21 m/s, F-16 165 kt at 1.20 m/s).
+- **Round 5** — hard-landing crash removed on request: any sink rate now lands
+  instead of crashing (F-16 touching down at 5.49 m/s lands instead of
+  crashing); the landing score still rates the touchdown, and other touchdown
+  failures (terrain, water, gear up, excessive bank, nose-down, stalled) are
+  unchanged.
 
 Details: [FIX-REPORT.md](FIX-REPORT.md). Original known issues:
 [BUG-REPORT.md](BUG-REPORT.md). **Not yet verified in a real browser flight** —
@@ -337,6 +342,10 @@ python3 -m http.server 8080
   接地后 4 秒抑制弹跳复飞、A320 / F-16 接地自动放减速板加反推。Node 仿真
   验证（C172 58kt 接地 1.01 m/s、A320 140kt 接地 1.21 m/s、F-16 165kt 接地
   1.20 m/s）。
+- **第五轮**——按用户要求去掉重着陆坠毁判定：任何下沉率接地都不再坠毁
+  （F-16 以 5.49 m/s 接地也能落地，不再坠毁）；接地评分仍按接地速度打分，
+  其他接地失败判定（地形、水面、起落架未放、过大坡度、机头下冲、失速接地）
+  不变。
 
 详见 [FIX-REPORT.md](FIX-REPORT.md)，原版已知问题见
 [BUG-REPORT.md](BUG-REPORT.md)。**尚未在真实浏览器里实飞验证**——修复是用代码
