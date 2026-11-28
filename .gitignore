@@ -1,0 +1,11 @@
+# Local server / OS artefacts
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Node (this project has no build step; keep the tree clean anyway)
+node_modules/

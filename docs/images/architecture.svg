@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="860" height="300" fill="#0b1020" rx="12"/>
+  <text x="430" y="34" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">AeroGlobe architecture / 架构图</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="70" width="150" height="64" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="105" y="96" fill="#ffffff" font-weight="700">Data / 数据</text>
+    <text x="105" y="116" fill="#b9c6ee">airports · runways</text>
+    <text x="105" y="132" fill="#b9c6ee">navaids · terrain PNG</text>
+    <rect x="230" y="70" width="150" height="64" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="305" y="96" fill="#ffffff" font-weight="700">Earth / 地球</text>
+    <text x="305" y="116" fill="#b9c6ee">cube-sphere quadtree</text>
+    <text x="305" y="132" fill="#b9c6ee">LOD + LRU tile cache</text>
+    <rect x="430" y="70" width="150" height="64" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="505" y="96" fill="#ffffff" font-weight="700">Flight / 飞行</text>
+    <text x="505" y="116" fill="#b9c6ee">3-DOF model · AP</text>
+    <text x="505" y="132" fill="#b9c6ee">ILS · route · fuel</text>
+    <rect x="630" y="70" width="200" height="64" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="730" y="96" fill="#ffffff" font-weight="700">UI / 界面</text>
+    <text x="730" y="116" fill="#b9c6ee">PFD · MFD radar · HUD</text>
+    <text x="730" y="132" fill="#b9c6ee">keyboard · touch stick</text>
+    <g stroke="#4a6fd4" stroke-width="2"><line x1="180" y1="102" x2="230" y2="102"/><line x1="380" y1="102" x2="430" y2="102"/><line x1="580" y1="102" x2="630" y2="102"/></g>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="180" width="390" height="64" rx="10" fill="#14263f" stroke="#2f6f5e"/>
+    <text x="225" y="206" fill="#ffffff" font-weight="700">Three.js r160 (inlined, no CDN)</text>
+    <text x="225" y="226" fill="#9fd8c8">WebGL2 · camera-relative Float64 coords · day/night + weather shaders</text>
+    <rect x="450" y="180" width="380" height="64" rx="10" fill="#14263f" stroke="#2f6f5e"/>
+    <text x="640" y="206" fill="#ffffff" font-weight="700">Pure static site / 纯静态站点</text>
+    <text x="640" y="226" fill="#9fd8c8">no PHP · no DB · no Node · no build step</text>
+  </g>
+  <text x="430" y="282" fill="#7d8bb5" font-size="12" text-anchor="middle">index.html (all JS inlined) · css/app.css · assets/data + assets/terrain</text>
+</svg>

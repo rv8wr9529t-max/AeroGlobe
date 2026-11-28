@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="240" viewBox="0 0 860 240" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="860" height="240" fill="#0b1020" rx="12"/>
+  <text x="430" y="32" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">Keyboard layout / 键盘布局</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="60" width="190" height="56" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="125" y="84" fill="#ffffff" font-weight="700">W / S — pitch 俯仰</text>
+    <text x="125" y="104" fill="#b9c6ee">A / D — roll 滚转</text>
+    <rect x="240" y="60" width="190" height="56" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="335" y="84" fill="#ffffff" font-weight="700">Q / E — rudder 方向舵</text>
+    <text x="335" y="104" fill="#b9c6ee">Shift / Ctrl — throttle 油门</text>
+    <rect x="450" y="60" width="190" height="56" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="545" y="84" fill="#ffffff" font-weight="700">G — gear 起落架</text>
+    <text x="545" y="104" fill="#b9c6ee">F / V — flaps 襟翼</text>
+    <rect x="660" y="60" width="170" height="56" rx="10" fill="#1d2b53" stroke="#4a6fd4"/>
+    <text x="745" y="84" fill="#ffffff" font-weight="700">Space — brake 刹车</text>
+    <text x="745" y="104" fill="#b9c6ee">T / R — trim 配平</text>
+    <rect x="30" y="140" width="390" height="56" rx="10" fill="#14263f" stroke="#2f6f5e"/>
+    <text x="225" y="164" fill="#ffffff" font-weight="700">Z — autopilot 自动驾驶</text>
+    <text x="225" y="184" fill="#9fd8c8">N — NAV · I — APPR · J — HDG · [ ] — heading 航向</text>
+    <rect x="440" y="140" width="390" height="56" rx="10" fill="#14263f" stroke="#2f6f5e"/>
+    <text x="635" y="164" fill="#ffffff" font-weight="700">P — pause 暂停 · M — map 地图</text>
+    <text x="635" y="184" fill="#9fd8c8">C — camera 视角 · H — help 帮助 · K / L — QNH</text>
+  </g>
+  <text x="430" y="224" fill="#7d8bb5" font-size="12" text-anchor="middle">Full table in README · 完整按键表见 README</text>
+</svg>
