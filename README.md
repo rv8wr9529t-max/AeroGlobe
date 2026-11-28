@@ -46,9 +46,13 @@ great-circle route, and land with ILS guidance.
 
 ### Screenshots
 
-Real in-game screenshots are taken from the live GitHub Pages build and added here
-after the first Pages deploy. The diagrams below describe the architecture and the
-keyboard layout in the meantime.
+Real in-game screenshots from the live build:
+
+![Start menu — pick an aircraft, airport, weather and time of day](docs/images/screenshot-menu.png)
+![Takeoff roll — C172 on runway 01 at ZBAA, PFD and MFD map mode](docs/images/screenshot-flight.png)
+![Radar mode — press M to switch the MFD to traffic radar](docs/images/screenshot-mfd.png)
+
+The diagrams below describe the architecture and the keyboard layout.
 
 ![Architecture](docs/images/architecture.svg)
 ![Keyboard layout](docs/images/keyboard.svg)
@@ -225,8 +229,13 @@ AeroGlobe 是一个完全在浏览器里运行的飞行模拟器。地球是真�
 
 ### 截图
 
-真实游戏截图在首次 GitHub Pages 部署后从线上实机截取，再补到这里。上面两张
-图是架构图和键盘布局示意图（不是游戏画面）。
+真实游戏截图（线上实机截取）：
+
+![开始菜单——选机型、机场、天气和时间](docs/images/screenshot-menu.png)
+![起飞滑跑——C172 在 ZBAA 01 跑道上，PFD 和 MFD 地图模式](docs/images/screenshot-flight.png)
+![雷达模式——按 M 把 MFD 切到交通雷达](docs/images/screenshot-mfd.png)
+
+下面两张图是架构图和键盘布局示意图（不是游戏画面）。
 
 ### 快速开始
 
