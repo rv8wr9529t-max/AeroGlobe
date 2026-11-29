@@ -2873,12 +2873,11 @@ body [hidden] {
   text-align: center;
 }
 .dest-arrow .da-arrow {
-  width: 0;
-  height: 0;
+  width: 36px;
+  height: 64px;
   margin: 0 auto;
-  border-left: 24px solid transparent;
-  border-right: 24px solid transparent;
-  border-bottom: 42px solid var(--cyan);
+  background: var(--cyan);
+  clip-path: polygon(50% 0, 84% 32%, 63% 32%, 63% 100%, 37% 100%, 37% 32%, 16% 32%);
   filter: drop-shadow(0 0 10px rgba(25, 194, 255, 0.85));
 }
 .dest-arrow .da-label {
@@ -2897,10 +2896,6 @@ body [hidden] {
 }
 @media (max-width: 640px) {
   .dest-arrow { top: 66px; }
-  .dest-arrow .da-arrow {
-    border-left-width: 19px;
-    border-right-width: 19px;
-    border-bottom-width: 33px;
-  }
+  .dest-arrow .da-arrow { width: 28px; height: 50px; }
   .dest-arrow .da-label { font-size: 13px; }
 }
