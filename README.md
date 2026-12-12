@@ -1,68 +1,109 @@
-# AeroGlobe 寰宇飞行
+# AeroGlobe 寰宇飞行 / AeroGlobe Flight Simulator
 
-浏览器里的球形地球飞行模拟器。纯静态站点，解压到虚拟主机根目录即可运行，不需要 PHP、数据库或 Node。
+AeroGlobe 是一个运行在浏览器中的球形地球飞行模拟器。当前公开版本为 **v0.9.5 离线单文件版**，核心应用已经内嵌在 `index.html` 中。
 
-## 本地试玩（推荐先这样验证）
+AeroGlobe is a browser-based spherical-Earth flight simulator. The current public release is **v0.9.5 Offline Single-File Edition**, with the application embedded in `index.html`.
 
-1. 解压后**双击 `start-local.bat`**，会自动启动本地服务器并打开浏览器（`http://127.0.0.1:8080/`）。
-2. 关闭那个命令行窗口即停止服务器。
+## 版本特点 / Release highlights
 
-> ⚠️ **不要直接双击 `index.html`**。浏览器会用 `file://` 打开页面，而浏览器对 file:// 下 fetch() 读取地形与数据文件的同源策略限制，必然卡在“正在准备地球…”。这不是程序错误；请用 `start-local.bat`（Windows）或在 src/ 目录执行 `python3 -m http.server 8080`（macOS/Linux），或上传到网站后访问。
+- 单文件离线入口：`index.html` 自包含 HTML、CSS、JavaScript 和运行所需数据。
+- Offline single-file entry point: `index.html` contains the HTML, CSS, JavaScript, and runtime data required by the app.
+- 不依赖 CDN、Node.js、PHP、数据库或外部 API。
+- No CDN, Node.js, PHP, database, or external API is required.
+- 适合直接部署到静态主机，也可以用本地 HTTP 服务器运行。
+- Suitable for static hosting or local HTTP-server testing.
 
-## 部署（虚拟主机）
+## 本地运行 / Run locally
 
-1. 把 zip 内的**全部文件**上传到网站根目录（`index.html` 必须位于根目录）。
-2. 访问 `https://你的域名/` 即可。
-3. `index.html` 已把全部 JavaScript（含 Three.js）**内联成单个普通脚本**，主机即使把 `.js` 返回成错误 MIME 也不影响启动；只需保证 `assets/` 目录完整。
-4. 若主机支持 gzip/brotli，建议开启：地形图与数据文件可压缩到约 3 MB。
+不要直接双击 `index.html`。请使用 HTTP 服务器访问，否则浏览器的 `file://` 安全策略可能阻止本地资源读取。
 
-无需数据库；资源均为相对路径，放在子目录（如 `/sim/`）也能运行。
+Do not double-click `index.html`. Serve it over HTTP, because browser `file://` security rules may block local resource access.
 
-## 打不开时
+Windows：
 
-页面加载超过 15 秒仍停在“正在准备地球…”时，会直接显示原因：
+Windows:
 
-- **提示“无法直接双击打开”** → 用 `start-local.bat` 或上传到网站。
-- **提示“资源未能加载”** → 检查 `assets/` 是否完整上传（尤其 `height.png`），以及浏览器是否支持 WebGL2。
+1. 双击 `start-local.bat`。
+2. Double-click `start-local.bat`.
+3. 浏览器打开 `http://127.0.0.1:8080/`。
+4. Open `http://127.0.0.1:8080/` in a browser.
 
-## 操作
+Linux/macOS：
 
-| 键 | 作用 | 键 | 作用 |
+Linux/macOS:
+
+```bash
+python3 -m http.server 8080
+```
+
+然后访问 `http://127.0.0.1:8080/`。
+
+Then open `http://127.0.0.1:8080/`.
+
+## 静态部署 / Static deployment
+
+对于 v0.9.5 离线单文件版，只需上传 `index.html` 到网站根目录即可。完整部署步骤见 [DEPLOY.md](DEPLOY.md) / For the v0.9.5 offline single-file edition, upload `index.html` to the site root. See [DEPLOY.md](DEPLOY.md) for the full deployment guide.
+
+项目已经公开部署在 Manus：
+
+The project is publicly deployed on Manus:
+
+<https://aeroglobe-bskvvhnx.manus.space>
+
+## 操作 / Controls
+
+| 键位 / Key | 功能 / Action | 键位 / Key | 功能 / Action |
 |---|---|---|---|
-| W / S | 俯仰（W 低头，S 抬头） | Shift / Ctrl | 油门增减 |
-| A / D | 滚转 | Space | 刹车 |
-| Q / E | 方向舵（地面转向） | G | 起落架 |
-| F / V | 襟翼收放 | T / R | 配平 |
-| P | 暂停 | M | 地图/雷达 |
-| C | 切换视角（追尾/座舱/翼尖/塔台） | H | 帮助 |
-| Z | 自动驾驶开关 | N / I | NAV / APPR 模式 |
+| W / S | 俯仰 / Pitch | Shift / Ctrl | 油门增减 / Throttle |
+| A / D | 滚转 / Roll | Space | 刹车 / Brake |
+| Q / E | 方向舵 / Rudder | G | 起落架 / Landing gear |
+| F / V | 襟翼 / Flaps | T / R | 配平 / Trim |
+| P | 暂停 / Pause | M | 地图与雷达 / Map and radar |
+| C | 切换视角 / Camera | H | 帮助 / Help |
+| J | HDG 自动驾驶 / HDG autopilot | Z | 自动驾驶开关 / Autopilot toggle |
+| N / I | NAV / APPR 模式 / NAV / APPR modes | | |
 
-移动端：左侧虚拟摇杆控制俯仰与滚转，右侧油门滑杆与按钮控制刹车、起落架、襟翼、视角、地图；单指拖动画面可环顾。
+移动端支持左侧虚拟摇杆、右侧油门滑杆和操作按钮。单指拖动画面可以环顾四周。
 
-## 内容
+Mobile devices support a left virtual joystick, a right throttle slider, and action buttons. Drag the view with one finger to look around.
 
-- **球形地球**：真实半径 6371 km，立方球四叉树 LOD，地形来自 AWS Terrarium 全球 DEM（4096×2048 烘焙），海陆来自 Natural Earth。
-- **机场**：5280 座大型/中型机场（OurAirports），6472 条真实跑道（端坐标、朝向、标高、宽度），机场区域自动平整地形。
-- **导航**：10562 个 VOR/VOR-DME/VORTAC/NDB/DME 导航台；ILS 航向道/下滑道；MFD 地图与雷达模式；航路自动生成（大圆每 ~80 NM 一个航点）。
-- **机型**：Cessna 172S、Airbus A320、F-16C，各自独立气动参数、三维模型、起落架/襟翼/操纵面动画。
-- **系统**：PFD 主飞行显示、MFD 多功能显示器、自动驾驶（HDG/NAV/APPR）、昼夜与天气、WebAudio 合成音效、本地存档。
+## 模拟内容 / Simulation content
 
-## 已知限制（未夸大）
+- 球形地球、地形细节、昼夜和天气效果。
+- Spherical Earth, terrain detail, day/night, and weather effects.
+- 机场、跑道、导航台、ILS、MFD 地图和雷达模式。
+- Airports, runways, navigation aids, ILS, MFD map, and radar modes.
+- Cessna 172S、Airbus A320 和 F-16C 三种机型。
+- Cessna 172S, Airbus A320, and F-16C aircraft.
+- PFD、MFD、自动驾驶、WebAudio 音效和本地存档。
+- PFD, MFD, autopilot, WebAudio effects, and local saves.
 
-- 地形为 4096×2048 全球高程，平均约 8–10 km/像素；近地细节由程序化田块/噪声补足，**不是卫星影像**。
-- 航站楼、塔台、机库为程序化简化几何，按距离生成；并未对每座著名机场单独建模。
-- 气动为 3DOF 点质量 + 姿态速率模型，不是六自由度审定数据；接地判定依据跑道矩形与下沉率。
-- 64 位浮点在 GPU 上的精度限制，已用相机相对坐标规避抖动；极区与跨日期变更线边界做了处理。
-- 移动端帧率取决于设备 GPU；可在设置里切换低画质。
+## 数据与许可 / Data and licenses
 
-## 许可与来源
+- 机场、跑道和导航台数据来自 OurAirports，采用 Public Domain 许可。
+- Airport, runway, and navigation-aid data come from OurAirports and are public domain.
+- 海陆轮廓来自 Natural Earth 10m，采用 Public Domain 许可。
+- Coastline data comes from Natural Earth 10m and is public domain.
+- 高程数据来自 AWS Open Data / Mapzen Terrarium，采用 CC0。
+- Elevation data comes from AWS Open Data / Mapzen Terrarium under CC0.
+- Three.js r160 采用 MIT 许可证。
+- Three.js r160 is licensed under MIT.
+- 其余代码为本项目原创，详见仓库中的 [LICENSE](LICENSE)。
+- The remaining code is original to this project. See [LICENSE](LICENSE).
 
-- 机场/跑道/导航台数据：OurAirports（Public Domain），见 `assets/data/manifest.json`。
-- 海陆轮廓：Natural Earth 10m（Public Domain）。
-- 高程瓦片：AWS Open Data / Mapzen Terrarium（CC0）。
-- Three.js r160：MIT。
-- 其余代码为本项目原创。
+## 已知限制 / Known limitations
 
-## 离线
+- 地形是全球 DEM 烘焙结果，不是卫星影像。
+- Terrain is baked from a global DEM and is not satellite imagery.
+- 航站楼、塔台和机库使用程序化简化几何。
+- Terminals, towers, and hangars use simplified procedural geometry.
+- 飞行模型用于浏览器模拟体验，不是审定级六自由度飞行模型。
+- The flight model is designed for browser simulation, not certified six-degree-of-freedom data.
+- 移动端帧率取决于设备 GPU，可在设置中降低画质。
+- Mobile frame rate depends on the device GPU; lower the quality in settings when needed.
 
-首次加载后所有资源均已缓存于站点内，不依赖任何 CDN 或外部请求。
+## 文档 / Documentation
+
+- [部署说明 / Deployment guide](DEPLOY.md)
+- [问题报告 / Bug report](BUG-REPORT.md)
+- [修复报告 / Fix report](FIX-REPORT.md)
